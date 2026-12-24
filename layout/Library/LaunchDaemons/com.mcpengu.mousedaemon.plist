@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.mcpengu.mousedaemon</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/mousedaemon</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>POSIXSpawnType</key>
+	<string>Interactive</string>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>HighPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>-20</integer>
+	<key>StandardOutPath</key>
+	<string>/var/log/mousedaemon.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/mousedaemon.log</string>
+</dict>
+</plist>

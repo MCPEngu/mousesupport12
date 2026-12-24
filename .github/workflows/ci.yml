@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  privacy-and-hygiene:
+    name: Privacy & Secret Scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run privacy & device-data scanner
+        run: python3 scripts/check-privacy.py --all
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  lint-and-metadata:
+    name: Metadata & Shell Lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify plists, control metadata, pref keys, and guardrails
+        run: python3 scripts/verify-repo.py --metadata
+
+      - name: Lint shell scripts
+        run: shellcheck layout/DEBIAN/postinst layout/DEBIAN/prerm .githooks/pre-commit scripts/install-theos-ci.sh
+
+  build-deb:
+    name: Build & Verify .deb (arm64)
+    runs-on: ubuntu-24.04
+    needs: [privacy-and-hygiene, lint-and-metadata]
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential fakeroot rsync curl perl zip git libxml2 libtinfo6 dpkg-dev xz-utils
+          sudo update-alternatives --set fakeroot /usr/bin/fakeroot-sysv
+
+      - name: Cache Theos, toolchain, and iPhoneOS12.4 SDK
+        id: cache-theos
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/theos
+          key: theos-linux-x86_64-${{ hashFiles('scripts/install-theos-ci.sh') }}
+
+      - name: Install pinned Theos, LLVM toolchain, and iPhoneOS12.4 SDK
+        if: steps.cache-theos.outputs.cache-hit != 'true'
+        env:
+          THEOS: ${{ runner.temp }}/theos
+        run: ./scripts/install-theos-ci.sh
+
+      - name: Build Debian package
+        env:
+          THEOS: ${{ runner.temp }}/theos
+        run: |
+          set -euo pipefail
+          export PATH="$THEOS/bin:$PATH"
+          rm -rf packages
+          make clean package FINALPACKAGE=1
+
+      - name: Verify .deb payload, arm64 Mach-O headers, and generate checksums
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-repo.py --deb packages/com.mcpengu.mousesupport12_*_iphoneos-arm.deb
+          (cd packages && sha256sum com.mcpengu.mousesupport12_*_iphoneos-arm.deb > SHA256SUMS.txt)
+          cat packages/SHA256SUMS.txt
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mousesupport12-deb
+          path: |
+            packages/com.mcpengu.mousesupport12_*_iphoneos-arm.deb
+            packages/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

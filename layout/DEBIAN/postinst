@@ -1,0 +1,16 @@
+#!/bin/sh
+chown root:wheel /Library/LaunchDaemons/com.mcpengu.mousedaemon.plist 2>/dev/null || true
+chmod 644 /Library/LaunchDaemons/com.mcpengu.mousedaemon.plist 2>/dev/null || true
+chown root:wheel /usr/local/bin/mousedaemon /usr/local/bin/ms12ctl 2>/dev/null || true
+chmod 755 /usr/local/bin/mousedaemon /usr/local/bin/ms12ctl 2>/dev/null || true
+
+launchctl unload /Library/LaunchDaemons/com.mcpengu.mousedaemon.plist 2>/dev/null || true
+launchctl load -w /Library/LaunchDaemons/com.mcpengu.mousedaemon.plist 2>/dev/null || true
+
+/usr/local/bin/ms12ctl bt-clean 2>/dev/null || true
+if [ -z "$2" ]; then
+    killall -9 BTLEServer bluetoothd Preferences 2>/dev/null || true
+else
+    killall -9 Preferences 2>/dev/null || true
+fi
+exit 0

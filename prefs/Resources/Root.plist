@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>MouseSupport12</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>General</string>
+			<key>footerText</key>
+			<string>All changes apply immediately in real time — no respring required.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enable Mouse Support</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Pointer Speed &amp; Smoothness</string>
+			<key>footerText</key>
+			<string>Pointer Speed (top) and Acceleration (bottom). 60Hz VSync Smoothing removes Bluetooth polling micro-stutter.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>2.0</real>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>pointerSpeed</string>
+			<key>min</key>
+			<real>0.5</real>
+			<key>max</key>
+			<real>4.5</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.85</real>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>pointerAccel</string>
+			<key>min</key>
+			<real>0.0</real>
+			<key>max</key>
+			<real>2.0</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>smoothMovement</string>
+			<key>label</key>
+			<string>Cursor Micro-Jitter Smoothing</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>clickStabilizer</string>
+			<key>label</key>
+			<string>Click Stabilizer (Instant Tap)</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Cursor Appearance</string>
+			<key>footerText</key>
+			<string>Adjusts the pointer style and cursor scale (0.7x - 2.2x).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>cursorStyle</string>
+			<key>label</key>
+			<string>Cursor Style</string>
+			<key>validTitles</key>
+			<array>
+				<string>Classic Pointer Arrow</string>
+				<string>iPadOS Touch Circle</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>1.0</real>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>cursorScale</string>
+			<key>min</key>
+			<real>0.7</real>
+			<key>max</key>
+			<real>2.2</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Cursor Auto-Hide</string>
+			<key>footerText</key>
+			<string>Automatically hide the cursor after the idle timeout (in seconds) or immediately when you touch the screen. Moving or clicking the mouse shows it again.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>autoHideOnIdle</string>
+			<key>label</key>
+			<string>Hide Cursor When Idle</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>12.0</real>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>id</key>
+			<string>autoHideSeconds</string>
+			<key>key</key>
+			<string>autoHideSeconds</string>
+			<key>min</key>
+			<real>3.0</real>
+			<key>max</key>
+			<real>60.0</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>hideOnScreenTouch</string>
+			<key>label</key>
+			<string>Hide Cursor on Screen Touch</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Scrolling &amp; Screen-Edge Gestures</string>
+			<key>footerText</key>
+			<string>Hold Left-Click at the bottom edge and drag up to open the Dock, Home Screen, or App Switcher (or drag down from top-right for Control Center).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>1.35</real>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>scrollSpeed</string>
+			<key>min</key>
+			<real>0.5</real>
+			<key>max</key>
+			<real>3.0</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>naturalScroll</string>
+			<key>label</key>
+			<string>Invert (Natural) Scroll Direction</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>key</key>
+			<string>edgeGestures</string>
+			<key>label</key>
+			<string>Bottom &amp; Screen-Edge Swipes</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Mouse Button Actions</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>1</integer>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>rightClickAction</string>
+			<key>label</key>
+			<string>Right Click</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Back Swipe</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Lock Screen</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>2</integer>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>middleClickAction</string>
+			<key>label</key>
+			<string>Middle (Wheel) Click</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Back Swipe</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Lock Screen</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>3</integer>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>sideBackAction</string>
+			<key>label</key>
+			<string>Side Button 4 (Back)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Back Swipe</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Lock Screen</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>4</integer>
+			<key>defaults</key>
+			<string>com.mcpengu.mousesupport12</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>sideForwardAction</string>
+			<key>label</key>
+			<string>Side Button 5 (Forward)</string>
+			<key>validTitles</key>
+			<array>
+				<string>None</string>
+				<string>Home Button</string>
+				<string>App Switcher</string>
+				<string>Back Swipe</string>
+				<string>Control Center</string>
+				<string>Notification Center</string>
+				<string>Lock Screen</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+				<integer>6</integer>
+			</array>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Utilities</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>centerCursorTapped:</string>
+			<key>label</key>
+			<string>Center Cursor Now</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>resetDefaultsTapped:</string>
+			<key>label</key>
+			<string>Reset All Settings to Default</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Support</string>
+			<key>footerText</key>
+			<string>MouseSupport12 by mcpengu</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>openGitHubTapped:</string>
+			<key>label</key>
+			<string>Source Code on GitHub</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>openKofiTapped:</string>
+			<key>label</key>
+			<string>Support on Ko-fi</string>
+		</dict>
+	</array>
+</dict>
+</plist>

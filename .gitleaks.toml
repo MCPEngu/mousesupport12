@@ -1,0 +1,41 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "bluetooth-mac-address"
+description = "Bluetooth or IEEE 802 MAC address"
+regex = '''\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b'''
+tags = ["pii", "device", "bluetooth"]
+
+[[rules]]
+id = "bluetooth-pairing-key"
+description = "Bluetooth pairing key material (LinkKey, LTK, IRK, CSRK)"
+regex = '''(?i)\b(?:LinkKey|LTK|IRK|CSRK)\b\s*[:=]\s*(?:<[0-9A-Fa-f\s]{8,}>|0x[0-9A-Fa-f]{16,}|[0-9A-Fa-f]{16,})'''
+tags = ["secret", "bluetooth"]
+
+[[rules]]
+id = "ios-modern-udid"
+description = "Modern iOS device UDID"
+regex = '''\b00008[0-9A-Fa-f]{3}-[0-9A-Fa-f]{16}\b'''
+tags = ["pii", "device", "ios"]
+
+[[rules]]
+id = "local-home-path"
+description = "Hardcoded local home directory path"
+regex = '''(?:/home|/Users)/[A-Za-z0-9._-]+(?:/|\b)'''
+tags = ["pii", "path"]
+
+[allowlist]
+description = "Allowlist icons, scanner definitions, and documented placeholders"
+paths = [
+  '''prefs/Resources/icon.*\.png$''',
+  '''scripts/check-privacy\.py$''',
+  '''\.gitleaks\.toml$''',
+]
+regexes = [
+  '''00:00:00:00:00:00''', # privacy-allow
+  '''[Ff]{2}:[Ff]{2}:[Ff]{2}:[Ff]{2}:[Ff]{2}:[Ff]{2}''', # privacy-allow
+  '''0000[0-9A-Fa-f]{4}-0000-1000-8000-00805[Ff]9[Bb]34[Ff][Bb]''',
+  '''(?:/home|/Users)/(?:user|username|youruser|your-username|you|runner|dev|example)(?:/|\b)''',
+  '''privacy-allow''',
+]

@@ -1,0 +1,10 @@
+Package: com.mcpengu.mousesupport12
+Name: MouseSupport12
+Depends: mobilesubstrate, preferenceloader, firmware (>= 12.0), firmware (<= 12.5.9)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Complete Bluetooth LE/Classic Mouse, Keyboard & 3+ Device Audio Coexistence stack fix, system-wide pointer cursor, touch/drag synthesis, and smooth wheel scrolling for iOS 12 (Chimera/libhooker).
+Maintainer: mcpengu
+Author: mcpengu
+Section: Tweaks
+Homepage: https://github.com/MCPEngu/mousesupport12

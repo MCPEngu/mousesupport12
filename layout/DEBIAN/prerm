@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    launchctl unload /Library/LaunchDaemons/com.mcpengu.mousedaemon.plist 2>/dev/null || true
+    killall -9 mousedaemon 2>/dev/null || true
+fi
+exit 0
